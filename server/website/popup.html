@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Alt Text Generator</title>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 300px;
+      padding: 15px;
+      font-family: Arial, sans-serif;
+      margin: 0;
+    }
+    h2 {
+      margin: 0 0 15px 0;
+      font-size: 16px;
+      text-align: center;
+      color: #333;
+    }
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    button {
+      padding: 12px 15px;
+      border: none;
+      border-radius: 6px;
+      background: #4CAF50;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .scan-btn {
+      background: #2196F3;
+    }
+    .scan-btn:hover {
+      background: #1e88e5;
+    }
+    .clear-btn {
+      background: #f44336;
+    }
+    .clear-btn:hover {
+      background: #da190b;
+    }
+    .settings-btn {
+      background: #FF9800;
+    }
+    .settings-btn:hover {
+      background: #f57c00;
+    }
+    .status {
+      margin-top: 10px;
+      padding: 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      text-align: center;
+      display: none;
+    }
+    .success {
+      background: #d4edda;
+      color: #155724;
+      display: block;
+    }
+    .error {
+      background: #f8d7da;
+      color: #721c24;
+      display: block;
+    }
+    .info {
+      background: #d9edf7;
+      color: #31708f;
+      padding: 10px;
+      border-radius: 4px;
+      margin-bottom: 15px;
+      font-size: 12px;
+      text-align: center;
+    }
+    .config-status {
+      background: #fff3cd;
+      color: #856404;
+      padding: 10px;
+      border-radius: 4px;
+      margin-bottom: 15px;
+      font-size: 12px;
+      text-align: center;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h2>🎨 AI Alt Text Generator</h2>
+
+  <div id="configStatus" class="config-status">
+    ⚠️ No Hugging Face Space configured. Please configure in settings.
+  </div>
+
+  <div class="btn-group">
+    <button id="scanAllBtn" class="scan-btn">🔍 Scan All Images</button>
+    <button id="clearAllBtn" class="clear-btn">🗑️ Clear All Cards & Memory</button>
+    <button id="settingsBtn" class="settings-btn">⚙️ Settings</button>
+  </div>
+  
+  <div id="status" class="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
