@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Alt Text Settings</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; max-width: 500px; margin: 0 auto; }
+    h2 { margin-bottom: 20px; }
+    .section { margin-bottom: 25px; padding: 15px; border: 1px solid #e0e0e0; border-radius: 8px; }
+    .section-title { font-weight: bold; margin-bottom: 10px; color: #333; }
+    .section-desc { font-size: 12px; color: #666; margin-bottom: 10px; }
+    label { display: block; margin-bottom: 5px; font-weight: 500; }
+    input[type="text"] { width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+    .or-divider { text-align: center; color: #999; margin: 15px 0; font-style: italic; }
+    button { background-color: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; }
+    button:hover { background-color: #45a049; }
+    button.secondary { background-color: #f44336; }
+    button.secondary:hover { background-color: #da190b; }
+    .status { margin-top: 15px; padding: 10px; border-radius: 4px; display: none; }
+    .success { background-color: #dff0d8; color: #3c763d; display: block; }
+    .error { background-color: #f2dede; color: #a94442; display: block; }
+    .info { background-color: #d9edf7; color: #31708f; display: block; }
+  </style>
+</head>
+<body>
+  <h2>⚙️ AI Alt Text Settings</h2>
+
+  <div class="section">
+    <div class="section-title">🎨 Option 1: Hugging Face Space (Recommended)</div>
+    <div class="section-desc">Use your own deployed Gradio Space. No API key required for public Spaces.</div>
+    <label for="spaceUrl">Space URL:</label>
+    <input type="text" id="spaceUrl" placeholder="https://yourusername-spacename.hf.space">
+    <div style="font-size:11px;color:#666;">Example: https://kirly-uni.hf.space</div>
+  </div>
+
+  <div class="or-divider">— OR —</div>
+
+  <div class="section">
+    <div class="section-title">🔑 Option 2: Direct API Key</div>
+    <div class="section-desc">Use an API key for services like Together AI, OpenAI, etc. (Space URL not required).</div>
+    <label for="apiKey">API Key:</label>
+    <input type="text" id="apiKey" placeholder="sk-... or hf_... or ...">
+    <label for="apiService">Service:</label>
+    <select id="apiService" style="width:100%;padding:8px;margin-bottom:10px;border:1px solid #ccc;border-radius:4px;">
+      <option value="together">Together AI</option>
+      <option value="openai">OpenAI</option>
+      <option value="anthropic">Anthropic</option>
+      <option value="other">Other</option>
+    </select>
+  </div>
+
+  <button id="save">💾 Save Settings</button>
+  <button id="clear" class="secondary">🗑️ Clear All</button>
+  <div id="status" class="status"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>
